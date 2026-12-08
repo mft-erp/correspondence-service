@@ -1,4 +1,4 @@
-package com.spring.correspondence.exception;
+package com.mftplus.correspondence.exception;
 
 import java.util.UUID;
 
