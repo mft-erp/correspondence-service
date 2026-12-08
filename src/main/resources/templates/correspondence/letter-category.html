@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a href="/letter-category/new">create a letter category</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>id</th>
+            <th>name</th>
+            <th>description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="letteCategory : ${letterCategories}">
+            <td th:text="${letteCategory.id}"></td>
+            <td th:text="${letteCategory.name}"></td>
+            <td th:text="${letteCategory.description}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+
+</body>
+</html>
