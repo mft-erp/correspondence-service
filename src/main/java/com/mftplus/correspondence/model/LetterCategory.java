@@ -1,20 +1,20 @@
 package com.mftplus.correspondence.model;
 
-import com.mftplus.correspondence.model.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import lombok.experimental.SuperBuilder;
 
-@SuperBuilder
 @Entity
 @Table(name = "letter_Categories")
 @NoArgsConstructor
 
+@Getter
+@Setter
 @ToString(exclude = "letters")
+@SuperBuilder
 
 public class LetterCategory extends BaseEntity {
 

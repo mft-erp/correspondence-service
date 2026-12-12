@@ -13,14 +13,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-@SuperBuilder
 @Entity
 @Table(name = "letters")
+@NoArgsConstructor
 
-
+@Getter
+@Setter
 @ToString(exclude = {"recipients", "referrals", "attachments",
         "histories", "replies", "replyTo", "letterCategory"})
-@NoArgsConstructor
+@SuperBuilder
 public class Letter extends BaseEntity {
 
     @Column(name = "registration_Number", nullable = false, length = 30)
