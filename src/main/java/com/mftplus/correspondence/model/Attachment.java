@@ -1,16 +1,22 @@
 package com.mftplus.correspondence.model;
 
 
-import com.mftplus.correspondence.model.BaseEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
-@NoArgsConstructor
 
 @Entity
 @Table(name = "attachments")
+@NoArgsConstructor
+
+@Getter
+@Setter
+@ToString(exclude = "letter")
+@SuperBuilder
+
 
 public class Attachment extends BaseEntity {
 

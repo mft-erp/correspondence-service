@@ -2,15 +2,23 @@ package com.mftplus.correspondence.model;
 
 import com.mftplus.correspondence.enums.RecipientType;
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
+import lombok.experimental.SuperBuilder;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "letter_recipients")
-
 @NoArgsConstructor
+
+@Getter
+@Setter
+@ToString(exclude = "letter")
+@SuperBuilder
 public class LetterRecipient extends BaseEntity{
 
     @Column(name = "employee_id", nullable = false)
@@ -29,10 +37,10 @@ public class LetterRecipient extends BaseEntity{
     private RecipientType type;
 
     @Column(name = "read_at")
-    private LocalDateTime readAt;
+    private Instant readAt;
 
     @Column(name = "delivered_at", nullable = false)
-    private LocalDateTime deliveredAt;
+    private Instant deliveredAt;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "letter_id", nullable = false)

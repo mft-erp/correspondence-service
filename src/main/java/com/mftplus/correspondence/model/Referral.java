@@ -5,18 +5,19 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
 @Entity
 @Table(name = "referrals")
-
 @NoArgsConstructor
+
 @Getter
 @Setter
+@ToString(exclude = {"letter", "previousReferral", "nextReferrals"})
 @SuperBuilder
 
 public class Referral extends BaseEntity{
@@ -34,13 +35,13 @@ public class Referral extends BaseEntity{
     private String instruction;
 
     @Column(name = "referred_at", nullable = false)
-    private LocalDateTime referredAt;
+    private Instant referredAt;
 
     @Column(name = "due_date", nullable = false)
     private LocalDate dueDate;
 
     @Column(name = "completed_at", nullable = false)
-    private LocalDateTime completedAt;
+    private Instant completedAt;
 
     //todo: what is this?
     @Enumerated(EnumType.STRING)
