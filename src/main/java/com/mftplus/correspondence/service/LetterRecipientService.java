@@ -1,11 +1,8 @@
 package com.mftplus.correspondence.service;
 
-
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.Attachment;
 import com.mftplus.correspondence.model.LetterRecipient;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -26,7 +23,7 @@ public interface LetterRecipientService {
 
 //    GET BY ID
 
-    Optional<LetterRecipient> findById(UUID id);
+    Optional<LetterRecipient> findById(UUID uuid);
 
 //    POST
 
@@ -34,7 +31,17 @@ public interface LetterRecipientService {
 
 //    PUT
 
-    Optional<LetterRecipient> update(UUID id, LetterRecipient request);
+    Optional<LetterRecipient> update(UUID uuid, LetterRecipient request);
 
-    void deleteById(UUID id);
+//    PATCH
+
+    LetterRecipient patch(UUID uuid, LetterRecipient request);
+
+//    DELETE ALL
+
+    void deleteAll();
+
+//    DELETE
+
+    void deleteById(UUID uuid);
 }

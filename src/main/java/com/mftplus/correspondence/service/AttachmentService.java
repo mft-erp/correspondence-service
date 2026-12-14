@@ -43,5 +43,5 @@ public interface AttachmentService {
 
 //    DELETE
 
-    void deleteById(UUID id);
+    void deleteById(UUID uuid);
 }
