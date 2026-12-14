@@ -1,14 +1,20 @@
 package com.mftplus.correspondence.controller;
 
-
 import com.mftplus.correspondence.model.LetterCategory;
 import com.mftplus.correspondence.service.LetterCategoryService;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import org.hibernate.annotations.Parameter;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
-@RequestMapping("/letter-category")
+@RestController
+@RequestMapping(
+        path = "/api/v1/letterCategory",
+        produces = MediaType.APPLICATION_JSON_VALUE
+)
+
 public class LetterCategoryController {
     private final LetterCategoryService letterCategoryService;
 
@@ -16,32 +22,25 @@ public class LetterCategoryController {
         this.letterCategoryService = letterCategoryService;
     }
 
-
     @GetMapping
-    public String find(Model model){
-        model.addAttribute("letterCategories", letterCategoryService.findAll());
-        return "correspondence/letter-category";
-    }
+    public ResponseEntity<PageResponse<LetterCategory>> findAll(
+            @Parameter(description = "Page number, starts from zero")
+            @RequestParam(defaultValue = "0")
+            @Min(value = 0, message = "Page must be zero or greater")
+            int page,
 
-    @GetMapping("/new")
-    public String add(Model model){
-        model.addAttribute("letterCategory", new LetterCategory());
-        return "correspondence/create-letter-category";
-    }
+            @Parameter(description = "Number of users per page")
+            @RequestParam(defaultValue = "10")
+            @Min(value = 1, message = "Minimum size is 1")
+            @Max(value = 100, message = "Maximum size is 100")
+            int size,
 
-    @PostMapping
-    public String create(@ModelAttribute("letterCategory") LetterCategory letterCategory) {
-        letterCategoryService.create(letterCategory);
-        return "redirect:/letter-category";
-    }
-
-    @PutMapping
-    public String update(){
-        return "index";
-    }
-
-    @DeleteMapping
-    public String delete(){
-        return "index";
+            @Parameter(description = "Filter by active status")
+            @RequestParam(required = false)
+            Boolean active
+    ){
+        return ResponseEntity.ok(
+                letterCategoryService.findAll()
+        );
     }
 }

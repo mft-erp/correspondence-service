@@ -5,7 +5,6 @@ import com.mftplus.correspondence.model.Attachment;
 import com.mftplus.correspondence.repository.AttachmentRepository;
 import com.mftplus.correspondence.service.AttachmentService;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
