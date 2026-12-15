@@ -1,9 +1,13 @@
 package com.mftplus.correspondence.service.impl;
 
 
+import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.LetterRecipient;
 import com.mftplus.correspondence.repository.LetterRecipientRepository;
 import com.mftplus.correspondence.service.LetterRecipientService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -13,7 +17,7 @@ import java.util.UUID;
 public class LetterRecipientServiceImpl implements LetterRecipientService {
     private final LetterRecipientRepository letterRecipientRepository;
 
-    public LetterRecipientServiceImpl(LetterRecipientRepository letterRecipientRepository){
+    public LetterRecipientServiceImpl(LetterRecipientRepository letterRecipientRepository) {
         this.letterRecipientRepository = letterRecipientRepository;
     }
 
@@ -21,6 +25,11 @@ public class LetterRecipientServiceImpl implements LetterRecipientService {
     @Override
     public LetterRecipient create(LetterRecipient request) {
         return letterRecipientRepository.save(request);
+    }
+
+    @Override
+    public List<LetterRecipient> createAll(List<LetterRecipient> requests) {
+        return letterRecipientRepository.saveAll(requests);
     }
 
     @Override
@@ -33,6 +42,13 @@ public class LetterRecipientServiceImpl implements LetterRecipientService {
         return letterRecipientRepository.findAll();
     }
 
+    @Override
+    public PageResponse<LetterRecipient> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<LetterRecipient> letterRecipients = letterRecipientRepository.findAll(pageable);
+        return PageResponse.from(letterRecipients);
+    }
+
     @Transactional
     @Override
     public Optional<LetterRecipient> update(UUID id, LetterRecipient request) {
@@ -40,9 +56,19 @@ public class LetterRecipientServiceImpl implements LetterRecipientService {
         return letterRecipientRepository.findById(id);
     }
 
+    @Override
+    public List<LetterRecipient> updateALL(List<UUID> ids, List<LetterRecipient> requests) {
+        return letterRecipientRepository.saveAll(requests);
+    }
+
     @Transactional
     @Override
     public void deleteById(UUID id) {
         letterRecipientRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteAllById(List<UUID> ids) {
+        letterRecipientRepository.deleteAllById(ids);
     }
 }

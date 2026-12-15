@@ -1,9 +1,13 @@
 package com.mftplus.correspondence.service.impl;
 
 
+import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.LetterCategory;
 import com.mftplus.correspondence.repository.LetterCategoryRepository;
 import com.mftplus.correspondence.service.LetterCategoryService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -25,6 +29,11 @@ public class LetterCategoryServiceImpl implements LetterCategoryService {
         return letterCategoryRepository.save(request);
     }
 
+    @Override
+    public List<LetterCategory> createAll(List<LetterCategory> requests) {
+        return letterCategoryRepository.saveAll(requests);
+    }
+
     @Transactional
     @Override
     public Optional<LetterCategory> update(UUID uuid, LetterCategory request) {
@@ -33,8 +42,20 @@ public class LetterCategoryServiceImpl implements LetterCategoryService {
     }
 
     @Override
+    public List<LetterCategory> updateALL(List<UUID> ids, List<LetterCategory> requests) {
+        return letterCategoryRepository.saveAll(requests);
+    }
+
+    @Override
     public List<LetterCategory> findAll() {
         return letterCategoryRepository.findAll();
+    }
+
+    @Override
+    public PageResponse<LetterCategory> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<LetterCategory> letterCategories = letterCategoryRepository.findAll(pageable);
+        return PageResponse.from(letterCategories);
     }
 
     @Override
@@ -46,5 +67,10 @@ public class LetterCategoryServiceImpl implements LetterCategoryService {
     @Override
     public void deleteById(UUID uuid) {
         letterCategoryRepository.deleteById(uuid);
+    }
+
+    @Override
+    public void deleteAllById(List<UUID> ids) {
+        letterCategoryRepository.deleteAllById(ids);
     }
 }

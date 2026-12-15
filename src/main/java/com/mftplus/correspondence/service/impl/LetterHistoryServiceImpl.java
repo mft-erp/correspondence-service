@@ -1,9 +1,13 @@
 package com.mftplus.correspondence.service.impl;
 
 
+import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.LetterHistory;
 import com.mftplus.correspondence.repository.LetterHistoryRepository;
 import com.mftplus.correspondence.service.LetterHistoryService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -23,6 +27,11 @@ public class LetterHistoryServiceImpl implements LetterHistoryService {
         return letterHistoryRepository.save(request);
     }
 
+    @Override
+    public List<LetterHistory> createAll(List<LetterHistory> requests) {
+        return letterHistoryRepository.saveAll(requests);
+    }
+
     @Transactional
     @Override
     public Optional<LetterHistory> update(UUID id, LetterHistory request) {
@@ -31,8 +40,30 @@ public class LetterHistoryServiceImpl implements LetterHistoryService {
     }
 
     @Override
+    public List<LetterHistory> updateALL(List<UUID> ids, List<LetterHistory> requests) {
+        return letterHistoryRepository.saveAll(requests);
+    }
+
+    @Override
+    public void deleteById(UUID id) {
+        letterHistoryRepository.deleteById(id);
+    }
+
+    @Override
+    public void deleteAllById(List<UUID> ids) {
+        letterHistoryRepository.deleteAllById(ids);
+    }
+
+    @Override
     public List<LetterHistory> findAll() {
         return letterHistoryRepository.findAll();
+    }
+
+    @Override
+    public PageResponse<LetterHistory> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<LetterHistory> letterHistories = letterHistoryRepository.findAll(pageable);
+        return PageResponse.from(letterHistories);
     }
 
     @Override
@@ -40,9 +71,4 @@ public class LetterHistoryServiceImpl implements LetterHistoryService {
         return letterHistoryRepository.findById(id);
     }
 
-    @Transactional
-    @Override
-    public void delete(UUID id) {
-        letterHistoryRepository.deleteById(id);
-    }
 }

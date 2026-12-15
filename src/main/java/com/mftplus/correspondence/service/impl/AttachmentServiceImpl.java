@@ -1,18 +1,45 @@
 package com.mftplus.correspondence.service.impl;
 
 
+import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.Attachment;
 import com.mftplus.correspondence.repository.AttachmentRepository;
 import com.mftplus.correspondence.service.AttachmentService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
 public class AttachmentServiceImpl implements AttachmentService {
+    @Override
+    public List<Attachment> createAll(List<Attachment> requests) {
+        return attachmentRepository.saveAll(requests);
+    }
+
+    @Override
+    public List<Attachment> updateALL(List<UUID> ids, List<Attachment> requests) {
+        return attachmentRepository.saveAll(requests);
+    }
+
+    @Override
+    public void deleteAllById(List<UUID> ids) {
+        attachmentRepository.deleteAllById(ids);
+    }
+
+    @Override
+    public PageResponse<Attachment> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Attachment> attachments = attachmentRepository.findAll(pageable);
+        return PageResponse.from(attachments);
+    }
+
     private final AttachmentRepository attachmentRepository;
 
-    public AttachmentServiceImpl(AttachmentRepository attachmentRepository){
+    public AttachmentServiceImpl(AttachmentRepository attachmentRepository) {
         this.attachmentRepository = attachmentRepository;
     }
 

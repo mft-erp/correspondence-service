@@ -1,9 +1,13 @@
 package com.mftplus.correspondence.service.impl;
 
 
+import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.Referral;
 import com.mftplus.correspondence.repository.ReferralRepository;
 import com.mftplus.correspondence.service.ReferralService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -13,7 +17,7 @@ import java.util.UUID;
 public class ReferralServiceImpl implements ReferralService {
     private final ReferralRepository referralRepository;
 
-    public ReferralServiceImpl(ReferralRepository referralRepository){
+    public ReferralServiceImpl(ReferralRepository referralRepository) {
         this.referralRepository = referralRepository;
     }
 
@@ -38,6 +42,28 @@ public class ReferralServiceImpl implements ReferralService {
     public Optional<Referral> update(UUID id, Referral request) {
         referralRepository.save(request);
         return referralRepository.findById(id);
+    }
+
+    @Override
+    public List<Referral> createAll(List<Referral> requests) {
+        return referralRepository.saveAll(requests);
+    }
+
+    @Override
+    public List<Referral> updateALL(List<UUID> ids, List<Referral> requests) {
+        return referralRepository.saveAll(requests);
+    }
+
+    @Override
+    public void deleteAllById(List<UUID> ids) {
+        referralRepository.deleteAllById(ids);
+    }
+
+    @Override
+    public PageResponse<Referral> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<Referral> referrals = referralRepository.findAll(pageable);
+        return PageResponse.from(referrals);
     }
 
     @Transactional
