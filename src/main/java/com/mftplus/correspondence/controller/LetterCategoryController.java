@@ -1,7 +1,6 @@
 package com.mftplus.correspondence.controller;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.exception.LetterNotFindException;
 import com.mftplus.correspondence.model.LetterCategory;
 import com.mftplus.correspondence.service.LetterCategoryService;
 import jakarta.validation.Valid;
@@ -38,7 +37,7 @@ public class LetterCategoryController {
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
         return ResponseEntity.ok(letterCategoryService.create(request));
-    };
+    }
 
     //    POST ALL
 
@@ -49,7 +48,7 @@ public class LetterCategoryController {
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
         return ResponseEntity.ok(letterCategoryService.createAll(requests));
-    };
+    }
 
     //    PUT
 
@@ -61,7 +60,7 @@ public class LetterCategoryController {
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
         return ResponseEntity.ok(letterCategoryService.update(id, request));
-    };
+    }
 
     //    PUT ALL
 
@@ -81,7 +80,7 @@ public class LetterCategoryController {
     public ResponseEntity<Void> deleteById(@PathVariable UUID id){
         letterCategoryService.deleteById(id);
         return ResponseEntity.noContent().build();
-    };
+    }
 
     //    DELETE ALL
 
@@ -89,21 +88,21 @@ public class LetterCategoryController {
     public ResponseEntity<Void> deleteAllById(List<UUID> ids){
         letterCategoryService.deleteAllById(ids);
         return ResponseEntity.noContent().build();
-    };
+    }
 
     //    GET BY ID
 
     @GetMapping("/{id}")
     public ResponseEntity<Optional<LetterCategory>> findById(@PathVariable UUID id){
         return ResponseEntity.ok(letterCategoryService.findById(id));
-    };
+    }
 
     //    GET ALL
 
     @GetMapping("/all")
     public ResponseEntity<List<LetterCategory>> findAll(){
         return ResponseEntity.ok(letterCategoryService.findAll());
-    };
+    }
 
     //    GET ALL PAGE
 
