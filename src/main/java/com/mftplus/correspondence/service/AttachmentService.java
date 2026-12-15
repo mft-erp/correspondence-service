@@ -3,6 +3,7 @@ package com.mftplus.correspondence.service;
 import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.Attachment;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,38 +11,51 @@ import java.util.UUID;
 @Service
 public interface AttachmentService {
 
-//    GET ALL PAGE
-
-    PageResponse<Attachment> findAll(
-            int page,
-            int size,
-            Boolean active);
-
-//    GET ALL
-
-    List<Attachment> findAll();
-
-//    GET BY ID
-
-    Optional<Attachment> findById(UUID uuid);
-
-//    POST
+    //    POST
 
     Attachment create(Attachment request);
 
-//    PUT
+    //    POST ALL
 
-    Optional<Attachment> update(UUID uuid, Attachment request);
+    List<Attachment> createAll(List<Attachment> requests);
 
-//    PATCH
+    //    PUT
 
-    Attachment patch(UUID uuid, Attachment request);
+    Optional<Attachment> update(UUID id, Attachment request);
 
-//    DELETE ALL
+    //    PUT ALL
 
-    void deleteAll();
+    List<Attachment> updateALL(List<UUID> ids, List<Attachment> requests);
 
-//    DELETE
+    //    DELETE
 
-    void deleteById(UUID uuid);
+    void deleteById(UUID id);
+
+    //    DELETE ALL
+
+    void deleteAllById(List<UUID> ids);
+
+    //    GET BY ID
+
+    Optional<Attachment> findById(UUID id);
+
+    //    GET ALL
+
+    List<Attachment> findAll();
+
+    //    GET ALL PAGE
+
+    PageResponse<Attachment> findAll(int page, int size);
+
+////    GET ALL PAGE
+//
+//    PageResponse<Attachment> findAll(
+//            int page,
+//            int size,
+//            Boolean active);
+//
+////    PATCH
+//
+//    Attachment patch(UUID id, Attachment request);
+
 }

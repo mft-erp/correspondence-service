@@ -3,6 +3,7 @@ package com.mftplus.correspondence.service;
 import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.Referral;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,38 +11,51 @@ import java.util.UUID;
 @Service
 public interface ReferralService {
 
-    //    GET ALL PAGE
-
-    PageResponse<Referral> findAll(
-            int page,
-            int size,
-            Boolean active);
-
-//    GET ALL
-
-    List<Referral> findAll();
-
-//    GET BY ID
-
-    Optional<Referral> findById(UUID id);
-
-//    POST
+    //    POST
 
     Referral create(Referral request);
 
-//    PUT
+    //    POST ALL
+
+    List<Referral> createAll(List<Referral> requests);
+
+    //    PUT
 
     Optional<Referral> update(UUID id, Referral request);
 
-//    PATCH
+    //    PUT ALL
 
-    Referral patch(UUID id, Referral request);
+    List<Referral> updateALL(List<UUID> ids, List<Referral> requests);
 
-//    DELETEALL
-
-    void deleteAll();
-
-//    DELETE
+    //    DELETE
 
     void deleteById(UUID id);
+
+    //    DELETE ALL
+
+    void deleteAllById(List<UUID> ids);
+
+    //    GET BY ID
+
+    Optional<Referral> findById(UUID id);
+
+    //    GET ALL
+
+    List<Referral> findAll();
+
+    //    GET ALL PAGE
+
+    PageResponse<Referral> findAll(int page, int size);
+
+////    GET ALL PAGE
+//
+//    PageResponse<Referral> findAll(
+//            int page,
+//            int size,
+//            Boolean active);
+//
+////    PATCH
+//
+//    Referral patch(UUID id, Referral request);
+
 }

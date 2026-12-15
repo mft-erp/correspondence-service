@@ -2,7 +2,6 @@ package com.mftplus.correspondence.service;
 
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.Attachment;
 import com.mftplus.correspondence.model.Letter;
 import org.springframework.stereotype.Service;
 
@@ -13,38 +12,51 @@ import java.util.UUID;
 @Service
 public interface LetterService {
 
-    //    GET ALL PAGE
+    //    POST
 
-    PageResponse<Letter> findAll(
-            int page,
-            int size,
-            Boolean active);
+    Letter create(Letter request);
+
+    //    POST ALL
+
+    List<Letter> createAll(List<Letter> requests);
+
+    //    PUT
+
+    Optional<Letter> update(UUID id, Letter request);
+
+    //    PUT ALL
+
+    List<Letter> updateALL(List<UUID> ids, List<Letter> requests);
+
+    //    DELETE
+
+    void deleteById(UUID id);
+
+    //    DELETE ALL
+
+    void deleteAllById(List<UUID> ids);
+
+    //    GET BY ID
+
+    Optional<Letter> findById(UUID id);
 
     //    GET ALL
 
     List<Letter> findAll();
 
-    //    GET BY ID
+    //    GET ALL PAGE
 
-    Optional<Letter> findById(UUID uuid);
+    PageResponse<Letter> findAll(int page, int size);
 
-//    POST
+////    GET ALL PAGE
+//
+//    PageResponse<Letter> findAll(
+//            int page,
+//            int size,
+//            Boolean active);
+//
+////    PATCH
+//
+//    Letter patch(UUID id, Letter request);
 
-    Letter create(Letter request);
-
-//    PUT
-
-    Optional<Letter> update(UUID uuid,Letter request);
-
-//    PATCH
-
-    Letter patch(UUID uuid,Letter request);
-
-//    DELETE ALL
-
-    void deleteAll();
-
-//    DELETE
-
-    void delete(UUID uuid);
 }

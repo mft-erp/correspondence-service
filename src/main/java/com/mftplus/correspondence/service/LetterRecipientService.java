@@ -3,6 +3,7 @@ package com.mftplus.correspondence.service;
 import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.LetterRecipient;
 import org.springframework.stereotype.Service;
+
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -10,38 +11,51 @@ import java.util.UUID;
 @Service
 public interface LetterRecipientService {
 
-    //    GET ALL PAGE
-
-    PageResponse<LetterRecipient> findAll(
-            int page,
-            int size,
-            Boolean active);
-
-//    GET ALL
-
-    List<LetterRecipient> findAll();
-
-//    GET BY ID
-
-    Optional<LetterRecipient> findById(UUID uuid);
-
-//    POST
+    //    POST
 
     LetterRecipient create(LetterRecipient request);
 
-//    PUT
+    //    POST ALL
 
-    Optional<LetterRecipient> update(UUID uuid, LetterRecipient request);
+    List<LetterRecipient> createAll(List<LetterRecipient> requests);
 
-//    PATCH
+    //    PUT
 
-    LetterRecipient patch(UUID uuid, LetterRecipient request);
+    Optional<LetterRecipient> update(UUID id, LetterRecipient request);
 
-//    DELETE ALL
+    //    PUT ALL
 
-    void deleteAll();
+    List<LetterRecipient> updateALL(List<UUID> ids, List<LetterRecipient> requests);
 
-//    DELETE
+    //    DELETE
 
-    void deleteById(UUID uuid);
+    void deleteById(UUID id);
+
+    //    DELETE ALL
+
+    void deleteAllById(List<UUID> ids);
+
+    //    GET BY ID
+
+    Optional<LetterRecipient> findById(UUID id);
+
+    //    GET ALL
+
+    List<LetterRecipient> findAll();
+
+    //    GET ALL PAGE
+
+    PageResponse<LetterRecipient> findAll(int page, int size);
+
+////    GET ALL PAGE
+//
+//    PageResponse<LetterRecipient> findAll(
+//            int page,
+//            int size,
+//            Boolean active);
+//
+////    PATCH
+//
+//    LetterRecipient patch(UUID id, LetterRecipient request);
+
 }
