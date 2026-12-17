@@ -1,9 +1,8 @@
 package com.mftplus.correspondence.dto;
 
-public class LetterCategoryDto {
-    private String name;
-    private String description;
-
+public record LetterCategoryDto(
+     String name,
+     String description
 //    #TODO Relationships
-
-}
+)
+{}

@@ -7,20 +7,20 @@ import com.mftplus.correspondence.enums.Priority;
 import java.time.LocalDate;
 import java.util.UUID;
 
-public class LetterDto {
-    private String registrationNumber;
-    private String subject;
-    private String content;
-    private LocalDate letterDate;
-    private UUID senderEmployeeId;
-    private UUID senderDepartmentId;
-    private UUID createdByUserId;
-    private String externalSender;
-    private LetterStatus letterStatus;
-    private Priority priority;
-    private Confidentiality confidentiality;
-
+public record LetterDto (
+     String registrationNumber,
+     String subject,
+     String content,
+     LocalDate letterDate,
+     UUID senderEmployeeId,
+     UUID senderDepartmentId,
+     UUID createdByUserId,
+     String externalSender,
+     LetterStatus letterStatus,
+     Priority priority,
+     Confidentiality confidentiality
+)
 //    #TODO Relationships
 
 
-}
+{}

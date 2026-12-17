@@ -6,14 +6,14 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public class LetterRecipientDto {
-    private UUID employeeId;
-    private UUID departmentId;
-    private String externalRecipient;
-    private RecipientType type;
-    private LocalDateTime readAt;
-    private LocalDateTime deliveredAt;
-
+public record LetterRecipientDto (
+     UUID employeeId,
+     UUID departmentId,
+     String externalRecipient,
+     RecipientType type,
+     LocalDateTime readAt,
+     LocalDateTime deliveredAt
+)
 //    #TODO Relationships
 
-}
+{}

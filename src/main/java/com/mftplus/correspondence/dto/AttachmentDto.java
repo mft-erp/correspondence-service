@@ -1,10 +1,9 @@
 package com.mftplus.correspondence.dto;
 
-public class AttachmentDto {
-    private String fileName;
-    private String storageKey;
-    private String contentType;
-    private Long fileSize;
+public record AttachmentDto(
+        String fileName,
+        String storageKey,
+        String contentType,
+        Long fileSize
 //    #TODO Relationships
-
-}
+) {}
