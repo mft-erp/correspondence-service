@@ -1,4 +1,4 @@
 package com.mftplus.correspondence.dto;
 
-public class AttachmentRequest {
-}
+public record AttachmentRequest ()
+{}
