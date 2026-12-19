@@ -1,4 +1,4 @@
 package com.mftplus.correspondence.mapper;
 
-public class letterMapper {
+public class LetterCategoryMapper {
 }
