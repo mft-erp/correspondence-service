@@ -24,7 +24,7 @@ import java.util.UUID;
 @SuperBuilder
 public class Letter extends BaseEntity {
 
-    @Column(name = "registration_Number", nullable = false, length = 30)
+    @Column(name = "registration_number", nullable = false, length = 30)
     private String registrationNumber;
 
     @Column(name = "subject", nullable = false, length = 30)
@@ -33,27 +33,27 @@ public class Letter extends BaseEntity {
     @Column(name = "content", nullable = false, length = 500)
     private String content;
 
-    @Column(name = "letter_Date", nullable = false)
+    @Column(name = "letter_date", nullable = false)
     private LocalDate letterDate;
 
-    @Column(name = "sender_EmployeeId", nullable = false, length = 30)
+    @Column(name = "sender_employeeId", nullable = false, length = 30)
     private UUID senderEmployeeId;
 
-    @Column(name = "sender_DepartmentId", nullable = false, length = 30)
+    @Column(name = "sender_departmentId", nullable = false, length = 30)
     private UUID senderDepartmentId;
 
     @Column(name = "createdBy_UserId", nullable = false, updatable = false, length = 30)
     private UUID createdByUserId;
 
-    @Column(name = "externalSender", nullable = false, length = 30)
+    @Column(name = "externalsender", nullable = false, length = 30)
     private String externalSender;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "letter_Type", nullable = false, length = 30)
+    @Column(name = "letter_type", nullable = false, length = 30)
     private LetterType type;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "letter_Status", nullable = false, length = 30)
+    @Column(name = "letter_status", nullable = false, length = 30)
     private LetterStatus status;
 
     @Enumerated(EnumType.STRING)
