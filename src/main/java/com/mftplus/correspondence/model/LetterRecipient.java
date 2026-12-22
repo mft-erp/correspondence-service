@@ -21,17 +21,15 @@ import java.util.UUID;
 @SuperBuilder
 public class LetterRecipient extends BaseEntity{
 
-    @Column(name = "employee_id", nullable = false)
+    @Column(name = "employee_id")
     private UUID employeeId;
 
-    @Column(name = "department_id", nullable = false)
+    @Column(name = "department_id")
     private UUID departmentId;
 
-    //todo: what is this?
-    @Column(name = "external_recipient", nullable = false)
+    @Column(name = "external_recipient")
     private String externalRecipient;
 
-    //todo: what is this?
     @Enumerated(EnumType.STRING)
     @Column(name = "type", nullable = false)
     private RecipientType type;
@@ -39,7 +37,7 @@ public class LetterRecipient extends BaseEntity{
     @Column(name = "read_at")
     private Instant readAt;
 
-    @Column(name = "delivered_at", nullable = false)
+    @Column(name = "delivered_at")
     private Instant deliveredAt;
 
     @ManyToOne(fetch = FetchType.LAZY)

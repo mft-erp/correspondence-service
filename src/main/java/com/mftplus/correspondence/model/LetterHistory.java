@@ -20,7 +20,6 @@ import java.util.UUID;
 @ToString(exclude = "letter")
 @SuperBuilder
 
-//todo: what is this?
 public class LetterHistory extends BaseEntity {
 
     @Column(name = "actor_user_id", nullable = false)

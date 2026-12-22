@@ -19,10 +19,10 @@ import lombok.experimental.SuperBuilder;
 public class LetterCategory extends BaseEntity {
 
     @Column(name = "name",unique = true ,nullable = false, length = 30)
-    String name;
+    private String name;
 
     @Column(name = "description", length = 200)
-    String description;
+    private String description;
 
     @OneToMany(mappedBy = "letterCategory")
     @Builder.Default

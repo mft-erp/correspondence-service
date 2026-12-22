@@ -2,6 +2,7 @@ package com.mftplus.correspondence.model;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -30,6 +31,7 @@ public class Attachment extends BaseEntity {
     private String contentType;
 
     @Column(name = "file_size", nullable = false)
+    @Min(0)
     private Long fileSize;
 
     @ManyToOne(fetch = FetchType.LAZY)

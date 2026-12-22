@@ -43,9 +43,8 @@ public class Referral extends BaseEntity{
     @Column(name = "completed_at", nullable = false)
     private Instant completedAt;
 
-    //todo: what is this?
     @Enumerated(EnumType.STRING)
-    @Column(name = "stock_applied", nullable = false)
+    @Column(name = "referral_status", nullable = false)
     private ReferralStatus status;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -53,12 +52,10 @@ public class Referral extends BaseEntity{
     private Letter letter;
 
 
-    //todo: how does this work?
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "previous_referral_id")
     private Referral previousReferral;
 
-    //todo: how does this work?
     @Builder.Default
     @OneToMany(mappedBy = "previousReferral")
     private List<Referral> nextReferrals = new ArrayList<>();
