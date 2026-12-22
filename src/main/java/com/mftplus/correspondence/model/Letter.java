@@ -43,7 +43,7 @@ public class Letter extends BaseEntity {
     @Column(name = "sender_department_id", length = 30)
     private UUID senderDepartmentId;
 
-    @Column(name = "created_by_userid",  updatable = false, length = 30)
+    @Column(name = "created_by_user_id", length = 30)
     private UUID createdByUserId;
 
     @Column(name = "external_sender",  length = 30)
@@ -59,7 +59,7 @@ public class Letter extends BaseEntity {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "priority", length = 10)
-    private Priority priority;
+    private Priority priority = Priority.NORMAL;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "confidentiality", length = 13)
@@ -69,28 +69,28 @@ public class Letter extends BaseEntity {
     @JoinColumn(name = "category_id")
     private LetterCategory letterCategory;
 
-    @ManyToOne()
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reply_to_id")
     private Letter replyTo;
 
-    @OneToMany(mappedBy = "replyTo")
+    @OneToMany(mappedBy = "replyTo",fetch = FetchType.LAZY)
     @Builder.Default
     private List<Letter> replies =  new ArrayList<>();
 
-    @OneToMany(mappedBy = "letter")
+    @OneToMany(mappedBy = "letter",fetch = FetchType.LAZY)
     @Builder.Default
     private List<LetterRecipient> recipients = new ArrayList<>();
 
-    @OneToMany(mappedBy = "letter")
+    @OneToMany(mappedBy = "letter",fetch = FetchType.LAZY)
     @Builder.Default
     private List<Referral> referrals = new ArrayList<>();
 
-    @OneToMany(mappedBy = "letter")
+    @OneToMany(mappedBy = "letter",fetch = FetchType.LAZY)
     @Builder.Default
     private List<Attachment> attachments = new ArrayList<>();
 
     @Builder.Default
-    @OneToMany(mappedBy = "letter")
+    @OneToMany(mappedBy = "letter",fetch = FetchType.LAZY)
     private List<LetterHistory> histories = new ArrayList<>();
 
 }
