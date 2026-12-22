@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,25 +28,25 @@ public class Letter extends BaseEntity {
     @Column(name = "registration_number", nullable = false, length = 30)
     private String registrationNumber;
 
-    @Column(name = "subject", nullable = false, length = 30)
+    @Column(name = "subject", nullable = false, length = 250)
     private String subject;
 
     @Column(name = "content", nullable = false, length = 500)
     private String content;
 
     @Column(name = "letter_date", nullable = false)
-    private LocalDate letterDate;
+    private Instant letterDate;
 
-    @Column(name = "sender_employeeId", nullable = false, length = 30)
+    @Column(name = "sender_employee_id", length = 30)
     private UUID senderEmployeeId;
 
-    @Column(name = "sender_departmentId", nullable = false, length = 30)
+    @Column(name = "sender_department_id", length = 30)
     private UUID senderDepartmentId;
 
-    @Column(name = "createdBy_UserId", nullable = false, updatable = false, length = 30)
+    @Column(name = "created_by_userid",  updatable = false, length = 30)
     private UUID createdByUserId;
 
-    @Column(name = "externalsender", nullable = false, length = 30)
+    @Column(name = "external_sender",  length = 30)
     private String externalSender;
 
     @Enumerated(EnumType.STRING)
@@ -61,7 +62,7 @@ public class Letter extends BaseEntity {
     private Priority priority;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "confidentiality", length = 10)
+    @Column(name = "confidentiality", length = 13)
     private Confidentiality confidentiality;
 
     @ManyToOne(fetch = FetchType.LAZY)
@@ -76,20 +77,20 @@ public class Letter extends BaseEntity {
     @Builder.Default
     private List<Letter> replies =  new ArrayList<>();
 
-    @OneToMany(mappedBy = "letter", cascade = CascadeType.ALL,  orphanRemoval = true)
+    @OneToMany(mappedBy = "letter")
     @Builder.Default
     private List<LetterRecipient> recipients = new ArrayList<>();
 
-    @OneToMany(mappedBy = "letter", cascade = CascadeType.ALL,  orphanRemoval = true)
+    @OneToMany(mappedBy = "letter")
     @Builder.Default
     private List<Referral> referrals = new ArrayList<>();
 
-    @OneToMany(mappedBy = "letter", cascade = CascadeType.ALL,  orphanRemoval = true)
+    @OneToMany(mappedBy = "letter")
     @Builder.Default
     private List<Attachment> attachments = new ArrayList<>();
 
     @Builder.Default
-    @OneToMany(mappedBy = "letter", cascade = CascadeType.ALL,  orphanRemoval = true)
+    @OneToMany(mappedBy = "letter")
     private List<LetterHistory> histories = new ArrayList<>();
 
 }
