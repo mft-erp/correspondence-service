@@ -8,7 +8,7 @@ import java.util.List;
 import lombok.experimental.SuperBuilder;
 
 @Entity
-@Table(name = "letter_Categories")
+@Table(name = "letter_categories")
 @NoArgsConstructor
 
 @Getter
