@@ -2,7 +2,6 @@ package com.mftplus.correspondence.service;
 
 import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.model.Attachment;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
