@@ -1,7 +1,8 @@
 package com.mftplus.correspondence.service;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.LetterCategory;
+import com.mftplus.correspondence.dto.request.LetterCategoryRequest;
+import com.mftplus.correspondence.dto.response.LetterCategoryResponse;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,19 +12,19 @@ public interface LetterCategoryService {
 
     //    POST
 
-    LetterCategory create(LetterCategory request);
+    LetterCategoryResponse create(LetterCategoryRequest request);
 
     //    POST ALL
 
-    List<LetterCategory> createAll(List<LetterCategory> requests);
+    List<LetterCategoryResponse> createAll(List<LetterCategoryRequest> requests);
 
     //    PUT
 
-    Optional<LetterCategory> update(UUID id, LetterCategory request);
+    Optional<LetterCategoryResponse> update(UUID id, LetterCategoryRequest request);
 
     //    PUT ALL
 
-    List<LetterCategory> updateALL(List<UUID> ids, List<LetterCategory> requests);
+    List<LetterCategoryResponse> updateALL(List<UUID> ids, List<LetterCategoryRequest> requests);
 
     //    DELETE
 
@@ -35,15 +36,15 @@ public interface LetterCategoryService {
 
     //    GET BY ID
 
-    Optional<LetterCategory> findById(UUID id);
+    Optional<LetterCategoryResponse> findById(UUID id);
 
     //    GET ALL
 
-    List<LetterCategory> findAll();
+    List<LetterCategoryResponse> findAll();
 
     //    GET ALL PAGE
 
-    PageResponse<LetterCategory> findAll(int page, int size);
+    PageResponse<LetterCategoryResponse> findAll(int page, int size);
 
 ////    GET ALL PAGE
 //

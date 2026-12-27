@@ -2,6 +2,9 @@ package com.mftplus.correspondence.service.impl;
 
 
 import com.mftplus.correspondence.dto.PageResponse;
+import com.mftplus.correspondence.dto.request.LetterHistoryRequest;
+import com.mftplus.correspondence.dto.response.LetterHistoryResponse;
+import com.mftplus.correspondence.mapper.LetterHistoryMapper;
 import com.mftplus.correspondence.model.LetterHistory;
 import com.mftplus.correspondence.repository.LetterHistoryRepository;
 import com.mftplus.correspondence.service.LetterHistoryService;
@@ -18,34 +21,46 @@ import java.util.UUID;
 @Service
 public class LetterHistoryServiceImpl implements LetterHistoryService {
     private final LetterHistoryRepository letterHistoryRepository;
+    private final LetterHistoryMapper mapper;
 
-    public LetterHistoryServiceImpl(LetterHistoryRepository letterHistoryRepository) {
+    public LetterHistoryServiceImpl(LetterHistoryRepository letterHistoryRepository, LetterHistoryMapper mapper) {
         this.letterHistoryRepository = letterHistoryRepository;
+        this.mapper = mapper;
     }
 
     @Transactional
     @Override
-    public LetterHistory create(LetterHistory request) {
-        return letterHistoryRepository.save(request);
+    public LetterHistoryResponse create(LetterHistoryRequest request) {
+        LetterHistory letterHistory = letterHistoryRepository.save(mapper.toEntity(request));
+        return mapper.toResponse(letterHistory);
     }
 
     @Override
-    public List<LetterHistory> createAll(List<LetterHistory> requests) {
-        return letterHistoryRepository.saveAll(requests);
+    public List<LetterHistoryResponse> createAll(List<LetterHistoryRequest> requests) {
+        List<LetterHistory> letterHistories = letterHistoryRepository.saveAll(mapper.toEntityList(requests));
+        return mapper.toResponseList(letterHistories);
     }
 
     @Transactional
     @Override
-    public Optional<LetterHistory> update(UUID id, LetterHistory request) {
-        letterHistoryRepository.save(request);
-        return letterHistoryRepository.findById(id);
+    public Optional<LetterHistoryResponse> update(UUID id, LetterHistoryRequest request) {
+        LetterHistory letterHistoryRequest = mapper.toEntity(request);
+        letterHistoryRequest.setId(id);
+        letterHistoryRepository.save(letterHistoryRequest);
+        return Optional.of(mapper.toResponse(letterHistoryRepository.findById(id).get()));
     }
 
     @Override
-    public List<LetterHistory> updateALL(List<UUID> ids, List<LetterHistory> requests) {
-        return letterHistoryRepository.saveAll(requests);
+    public List<LetterHistoryResponse> updateALL(List<UUID> ids, List<LetterHistoryRequest> requests) {
+        List<LetterHistory> letterHistoryRequests = mapper.toEntityList(requests);
+        int batchSize = requests.size();
+        for (int i = 0; i <= batchSize - 1; i++) {
+            letterHistoryRequests.get(i).setId(ids.get(i));
+        }
+        return mapper.toResponseList(letterHistoryRepository.saveAll(letterHistoryRequests));
     }
 
+    @Transactional
     @Override
     public void deleteById(UUID id) {
         letterHistoryRepository.deleteById(id);
@@ -57,20 +72,20 @@ public class LetterHistoryServiceImpl implements LetterHistoryService {
     }
 
     @Override
-    public List<LetterHistory> findAll() {
-        return letterHistoryRepository.findAll();
+    public Optional<LetterHistoryResponse> findById(UUID id) {
+        return Optional.of(mapper.toResponse(letterHistoryRepository.findById(id).get()));
     }
 
     @Override
-    public PageResponse<LetterHistory> findAll(int page, int size) {
+    public List<LetterHistoryResponse> findAll() {
+        return mapper.toResponseList(letterHistoryRepository.findAll());
+    }
+
+    //TODO: ??
+    @Override
+    public PageResponse<LetterHistoryResponse> findAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<LetterHistory> letterHistories = letterHistoryRepository.findAll(pageable);
+        Page<LetterHistoryResponse> letterHistories = null;// mapper.toResponseList(letterHistoryRepository.findAll(pageable));
         return PageResponse.from(letterHistories);
     }
-
-    @Override
-    public Optional<LetterHistory> findById(UUID id) {
-        return letterHistoryRepository.findById(id);
-    }
-
 }

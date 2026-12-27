@@ -1,7 +1,8 @@
 package com.mftplus.correspondence.service;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.LetterHistory;
+import com.mftplus.correspondence.dto.request.LetterHistoryRequest;
+import com.mftplus.correspondence.dto.response.LetterHistoryResponse;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,19 +13,19 @@ public interface LetterHistoryService {
 
     //    POST
 
-    LetterHistory create(LetterHistory request);
+    LetterHistoryResponse create(LetterHistoryRequest request);
 
     //    POST ALL
 
-    List<LetterHistory> createAll(List<LetterHistory> requests);
+    List<LetterHistoryResponse> createAll(List<LetterHistoryRequest> requests);
 
     //    PUT
 
-    Optional<LetterHistory> update(UUID id, LetterHistory request);
+    Optional<LetterHistoryResponse> update(UUID id, LetterHistoryRequest request);
 
     //    PUT ALL
 
-    List<LetterHistory> updateALL(List<UUID> ids, List<LetterHistory> requests);
+    List<LetterHistoryResponse> updateALL(List<UUID> ids, List<LetterHistoryRequest> requests);
 
     //    DELETE
 
@@ -36,15 +37,15 @@ public interface LetterHistoryService {
 
     //    GET BY ID
 
-    Optional<LetterHistory> findById(UUID id);
+    Optional<LetterHistoryResponse> findById(UUID id);
 
     //    GET ALL
 
-    List<LetterHistory> findAll();
+    List<LetterHistoryResponse> findAll();
 
     //    GET ALL PAGE
 
-    PageResponse<LetterHistory> findAll(int page, int size);
+    PageResponse<LetterHistoryResponse> findAll(int page, int size);
 
 ////    GET ALL PAGE
 //

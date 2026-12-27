@@ -28,40 +28,47 @@ public class AttachmentServiceImpl implements AttachmentService {
         this.mapper = attachmentMapper;
     }
 
+    @Transactional
+    @Override
+    public AttachmentResponse create(AttachmentRequest request) {
+        Attachment attachment = attachmentRepository.save(mapper.toEntity(request));
+        return mapper.toResponse(attachment);
+    }
+
     @Override
     public List<AttachmentResponse> createAll(List<AttachmentRequest> requests) {
         List<Attachment> attachments = attachmentRepository.saveAll(mapper.toEntityList(requests));
         return mapper.toResponseList(attachments);
     }
 
+    @Transactional
+    @Override
+    public Optional<AttachmentResponse> update(UUID id, AttachmentRequest request) {
+        Attachment attachmentRequest = mapper.toEntity(request);
+        attachmentRequest.setId(id);
+        attachmentRepository.save(attachmentRequest);
+        return Optional.of(mapper.toResponse(attachmentRepository.findById(id).get()));
+    }
+
     @Override
     public List<AttachmentResponse> updateALL(List<UUID> ids, List<AttachmentRequest> requests) {
         List<Attachment> attachmentRequests = mapper.toEntityList(requests);
         int batchSize = requests.size();
-        for (int i = 0; i <= batchSize - 1; i++){
+        for (int i = 0; i <= batchSize - 1; i++) {
             attachmentRequests.get(i).setId(ids.get(i));
         }
         return mapper.toResponseList(attachmentRepository.saveAll(attachmentRequests));
     }
 
+    @Transactional
+    @Override
+    public void deleteById(UUID id) {
+        attachmentRepository.deleteById(id);
+    }
+
     @Override
     public void deleteAllById(List<UUID> ids) {
         attachmentRepository.deleteAllById(ids);
-    }
-
-    //TODO: ??
-    @Override
-    public PageResponse<AttachmentResponse> findAll(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<AttachmentResponse> attachments = null;// mapper.toResponseList(attachmentRepository.findAll(pageable));
-        return PageResponse.from(attachments);
-    }
-
-    @Transactional
-    @Override
-    public AttachmentResponse create(AttachmentRequest request) {
-        Attachment attachment = attachmentRepository.save(mapper.toEntity(request));
-        return mapper.toResponse(attachment);
     }
 
     @Override
@@ -74,18 +81,13 @@ public class AttachmentServiceImpl implements AttachmentService {
         return mapper.toResponseList(attachmentRepository.findAll());
     }
 
-    @Transactional
+    //TODO: ??
     @Override
-    public Optional<AttachmentResponse> update(UUID id, AttachmentRequest request) {
-        Attachment attachmentRequest = mapper.toEntity(request);
-        attachmentRequest.setId(id);
-        attachmentRepository.save(attachmentRequest);
-        return Optional.of(mapper.toResponse(attachmentRepository.findById(id).get()));
+    public PageResponse<AttachmentResponse> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<AttachmentResponse> attachments = null;// mapper.toResponseList(attachmentRepository.findAll(pageable));
+        return PageResponse.from(attachments);
     }
 
-    @Transactional
-    @Override
-    public void deleteById(UUID id) {
-        attachmentRepository.deleteById(id);
-    }
+
 }
