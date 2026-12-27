@@ -1,4 +1,4 @@
 package com.mftplus.correspondence.mapper;
 
-public class LetterMapper {
+public interface LetterMapper {
 }
