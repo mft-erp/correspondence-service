@@ -29,13 +29,8 @@ public class ReferralServiceImpl implements ReferralService {
     }
 
     @Override
-    public Optional<Referral> findById(UUID id) {
-        return referralRepository.findById(id);
-    }
-
-    @Override
-    public List<Referral> findAll() {
-        return referralRepository.findAll();
+    public List<Referral> createAll(List<Referral> requests) {
+        return referralRepository.saveAll(requests);
     }
 
     @Transactional
@@ -46,13 +41,14 @@ public class ReferralServiceImpl implements ReferralService {
     }
 
     @Override
-    public List<Referral> createAll(List<Referral> requests) {
+    public List<Referral> updateALL(List<UUID> ids, List<Referral> requests) {
         return referralRepository.saveAll(requests);
     }
 
+    @Transactional
     @Override
-    public List<Referral> updateALL(List<UUID> ids, List<Referral> requests) {
-        return referralRepository.saveAll(requests);
+    public void deleteById(UUID id) {
+        referralRepository.deleteById(id);
     }
 
     @Override
@@ -61,15 +57,23 @@ public class ReferralServiceImpl implements ReferralService {
     }
 
     @Override
-    public PageResponse<Referral> findAll(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<Referral> referrals = referralRepository.findAll(pageable);
-        return PageResponse.from(referrals);
+    public Optional<Referral> findById(UUID id) {
+        return referralRepository.findById(id);
     }
 
-    @Transactional
     @Override
-    public void deleteById(UUID id) {
-        referralRepository.deleteById(id);
+    public List<Referral> findAll() {
+        return referralRepository.findAll();
     }
+
+
+//    #TODO page
+//    @Override
+//    public PageResponse<Referral> findAll(int page, int size) {
+//        Pageable pageable = PageRequest.of(page, size);
+//        Page<Referral> referrals = referralRepository.findAll(pageable);
+//        return PageResponse.from(referrals);
+//    }
+
+
 }

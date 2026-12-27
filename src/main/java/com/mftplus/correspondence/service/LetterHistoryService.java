@@ -47,7 +47,7 @@ public interface LetterHistoryService {
 
     PageResponse<LetterHistoryResponse> findAll(int page, int size);
 
-////    GET ALL PAGE
+////    GET ALL PAGE NOT MAIN
 //
 //    PageResponse<LetterHistory> findAll(
 //            int page,

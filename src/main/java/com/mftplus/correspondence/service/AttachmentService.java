@@ -46,9 +46,9 @@ public interface AttachmentService {
 
     PageResponse<AttachmentResponse> findAll(int page, int size);
 
-////    GET ALL PAGE
+////    GET ALL PAGE NOT MAIN
 //
-//    PageResponse<Attachment> findAll(
+//    PageResponse<AttachmentResponse> findAll(
 //            int page,
 //            int size,
 //            Boolean active);

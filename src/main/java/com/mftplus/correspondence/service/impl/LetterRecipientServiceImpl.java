@@ -34,22 +34,6 @@ public class LetterRecipientServiceImpl implements LetterRecipientService {
         return letterRecipientRepository.saveAll(requests);
     }
 
-    @Override
-    public Optional<LetterRecipient> findById(UUID id) {
-        return letterRecipientRepository.findById(id);
-    }
-
-    @Override
-    public List<LetterRecipient> findAll() {
-        return letterRecipientRepository.findAll();
-    }
-
-    @Override
-    public PageResponse<LetterRecipient> findAll(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<LetterRecipient> letterRecipients = letterRecipientRepository.findAll(pageable);
-        return PageResponse.from(letterRecipients);
-    }
 
     @Transactional
     @Override
@@ -73,4 +57,23 @@ public class LetterRecipientServiceImpl implements LetterRecipientService {
     public void deleteAllById(List<UUID> ids) {
         letterRecipientRepository.deleteAllById(ids);
     }
+
+    @Override
+    public Optional<LetterRecipient> findById(UUID id) {
+        return letterRecipientRepository.findById(id);
+    }
+
+    @Override
+    public List<LetterRecipient> findAll() {
+        return letterRecipientRepository.findAll();
+    }
+
+    //    #TODO page
+//    @Override
+//    public PageResponse<LetterRecipient> findAll(int page, int size) {
+//        Pageable pageable = PageRequest.of(page, size);
+//        Page<LetterRecipient> letterRecipients = letterRecipientRepository.findAll(pageable);
+//        return PageResponse.from(letterRecipients);
+//    }
+
 }

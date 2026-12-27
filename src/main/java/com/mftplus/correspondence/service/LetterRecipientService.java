@@ -45,7 +45,7 @@ public interface LetterRecipientService {
 
     PageResponse<LetterRecipientResponse> findAll(int page, int size);
 
-////    GET ALL PAGE
+////    GET ALL PAGE NOT MAIN
 //
 //    PageResponse<LetterRecipientResponse> findAll(
 //            int page,
