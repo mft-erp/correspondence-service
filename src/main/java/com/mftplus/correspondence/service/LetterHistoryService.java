@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.UUID;
 
 
-@Service
 public interface LetterHistoryService {
 
     //    POST
