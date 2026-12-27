@@ -1,7 +1,8 @@
 package com.mftplus.correspondence.controller;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.Attachment;
+import com.mftplus.correspondence.dto.request.AttachmentRequest;
+import com.mftplus.correspondence.dto.response.AttachmentResponse;
 import com.mftplus.correspondence.service.AttachmentService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -30,8 +31,8 @@ public class AttachmentController {
 //    POST
 
     @PostMapping
-    public ResponseEntity<Attachment> create(
-            @Valid Attachment request,
+    public ResponseEntity<AttachmentResponse> create(
+            @Valid AttachmentRequest request,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -41,8 +42,8 @@ public class AttachmentController {
 //    POST ALL
 
     @PostMapping("/all")
-    public ResponseEntity<List<Attachment>> createAll(
-            @Valid List<Attachment> requests,
+    public ResponseEntity<List<AttachmentResponse>> createAll(
+            @Valid List<AttachmentRequest> requests,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -52,9 +53,9 @@ public class AttachmentController {
 //    PUT
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<Optional<Attachment>> update(
+    public ResponseEntity<Optional<AttachmentResponse>> update(
             @PathVariable UUID id,
-            @Valid Attachment request,
+            @Valid AttachmentRequest request,
             BindingResult bindingResult
             )
     {
@@ -65,9 +66,9 @@ public class AttachmentController {
 //    PUT ALL
 
     @PutMapping("/edit/all")
-    public ResponseEntity<List<Attachment>> updateAll(
+    public ResponseEntity<List<AttachmentResponse>> updateAll(
             List<UUID> uuids,
-            @Valid List<Attachment> requests,
+            @Valid List<AttachmentRequest> requests,
             BindingResult bindingResult)
         {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -94,7 +95,7 @@ public class AttachmentController {
 //    GET BY ID
 
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<Attachment>> findById(
+    public ResponseEntity<Optional<AttachmentResponse>> findById(
             @PathVariable UUID id)
     {
         return ResponseEntity.ok(attachmentService.findById(id));
@@ -102,7 +103,7 @@ public class AttachmentController {
 //    GET ALL
 
     @GetMapping("/all")
-    public ResponseEntity<List<Attachment>> findAll()
+    public ResponseEntity<List<AttachmentResponse>> findAll()
     {
         return ResponseEntity.ok(attachmentService.findAll());
     }
@@ -110,7 +111,7 @@ public class AttachmentController {
 //    GET ALL PAGE
 
     @GetMapping
-    public ResponseEntity<PageResponse<Attachment>> findAll(
+    public ResponseEntity<PageResponse<AttachmentResponse>> findAll(
 //            @Parameter(description = "Page number, starts from zero")
             @RequestParam(defaultValue = "0")
             @Min(value = 0, message = "Page must be zero or greater")

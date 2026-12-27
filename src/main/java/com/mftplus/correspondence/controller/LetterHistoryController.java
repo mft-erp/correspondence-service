@@ -1,7 +1,8 @@
 package com.mftplus.correspondence.controller;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.LetterHistory;
+import com.mftplus.correspondence.dto.request.LetterHistoryRequest;
+import com.mftplus.correspondence.dto.response.LetterHistoryResponse;
 import com.mftplus.correspondence.service.LetterHistoryService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -29,8 +30,8 @@ public class LetterHistoryController {
     //    POST
 
     @PostMapping
-    public ResponseEntity<LetterHistory> create(
-            @Valid LetterHistory request,
+    public ResponseEntity<LetterHistoryResponse> create(
+            @Valid LetterHistoryRequest request,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -40,8 +41,8 @@ public class LetterHistoryController {
     //    POST ALL
 
     @PostMapping("/all")
-    public ResponseEntity<List<LetterHistory>> createAll(
-            @Valid List<LetterHistory> requests,
+    public ResponseEntity<List<LetterHistoryResponse>> createAll(
+            @Valid List<LetterHistoryRequest> requests,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -51,9 +52,9 @@ public class LetterHistoryController {
     //    PUT
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<Optional<LetterHistory>> update(
+    public ResponseEntity<Optional<LetterHistoryResponse>> update(
             @PathVariable UUID id,
-            @Valid LetterHistory request,
+            @Valid LetterHistoryRequest request,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -63,9 +64,9 @@ public class LetterHistoryController {
     //    PUT ALL
 
     @PutMapping("/edit/all")
-    public ResponseEntity<List<LetterHistory>> updateALL(
+    public ResponseEntity<List<LetterHistoryResponse>> updateALL(
             List<UUID> ids,
-            @Valid List<LetterHistory> requests,
+            @Valid List<LetterHistoryRequest> requests,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -91,21 +92,21 @@ public class LetterHistoryController {
     //    GET BY ID
 
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<LetterHistory>> findById(@PathVariable UUID id){
+    public ResponseEntity<Optional<LetterHistoryResponse>> findById(@PathVariable UUID id){
         return ResponseEntity.ok(letterHistoryService.findById(id));
     }
 
     //    GET ALL
 
     @GetMapping("/all")
-    public ResponseEntity<List<LetterHistory>> findAll(){
+    public ResponseEntity<List<LetterHistoryResponse>> findAll(){
         return ResponseEntity.ok(letterHistoryService.findAll());
     }
 
     //    GET ALL PAGE
 
     @GetMapping
-    public ResponseEntity<PageResponse<LetterHistory>> findAll(
+    public ResponseEntity<PageResponse<LetterHistoryResponse>> findAll(
 //            @Parameter(description = "Page number, starts from zero")
             @RequestParam(defaultValue = "0")
             @Min(value = 0, message = "Page must be zero or greater")

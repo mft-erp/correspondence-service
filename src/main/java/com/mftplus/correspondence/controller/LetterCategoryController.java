@@ -1,7 +1,8 @@
 package com.mftplus.correspondence.controller;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.LetterCategory;
+import com.mftplus.correspondence.dto.request.LetterCategoryRequest;
+import com.mftplus.correspondence.dto.response.LetterCategoryResponse;
 import com.mftplus.correspondence.service.LetterCategoryService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -31,8 +32,8 @@ public class LetterCategoryController {
     //    POST
 
     @PostMapping
-    public ResponseEntity<LetterCategory> create(
-            @Valid LetterCategory request,
+    public ResponseEntity<LetterCategoryResponse> create(
+            @Valid LetterCategoryRequest request,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -42,8 +43,8 @@ public class LetterCategoryController {
     //    POST ALL
 
     @PostMapping("/all")
-    public ResponseEntity<List<LetterCategory>> createAll(
-            @Valid List<LetterCategory> requests,
+    public ResponseEntity<List<LetterCategoryResponse>> createAll(
+            @Valid List<LetterCategoryRequest> requests,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -53,9 +54,9 @@ public class LetterCategoryController {
     //    PUT
 
     @PutMapping("/edit/{id}")
-    public ResponseEntity<Optional<LetterCategory>> update(
+    public ResponseEntity<Optional<LetterCategoryResponse>> update(
             @PathVariable UUID id,
-            @Valid LetterCategory request,
+            @Valid LetterCategoryRequest request,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -65,9 +66,9 @@ public class LetterCategoryController {
     //    PUT ALL
 
     @PutMapping("/edit/all")
-    public ResponseEntity<List<LetterCategory>> updateALL(
+    public ResponseEntity<List<LetterCategoryResponse>> updateALL(
             List<UUID> ids,
-            @Valid List<LetterCategory> requests,
+            @Valid List<LetterCategoryRequest> requests,
             BindingResult bindingResult)
     {
         if (bindingResult.hasErrors()) throw new RuntimeException();
@@ -93,21 +94,21 @@ public class LetterCategoryController {
     //    GET BY ID
 
     @GetMapping("/{id}")
-    public ResponseEntity<Optional<LetterCategory>> findById(@PathVariable UUID id){
+    public ResponseEntity<Optional<LetterCategoryResponse>> findById(@PathVariable UUID id){
         return ResponseEntity.ok(letterCategoryService.findById(id));
     }
 
     //    GET ALL
 
     @GetMapping("/all")
-    public ResponseEntity<List<LetterCategory>> findAll(){
+    public ResponseEntity<List<LetterCategoryResponse>> findAll(){
         return ResponseEntity.ok(letterCategoryService.findAll());
     }
 
     //    GET ALL PAGE
 
     @GetMapping
-    public ResponseEntity<PageResponse<LetterCategory>> findAll(
+    public ResponseEntity<PageResponse<LetterCategoryResponse>> findAll(
 //            @Parameter(description = "Page number, starts from zero")
             @RequestParam(defaultValue = "0")
             @Min(value = 0, message = "Page must be zero or greater")
