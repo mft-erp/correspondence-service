@@ -3,7 +3,6 @@ package com.mftplus.correspondence.service;
 import com.mftplus.correspondence.dto.PageResponse;
 import com.mftplus.correspondence.dto.request.AttachmentRequest;
 import com.mftplus.correspondence.dto.response.AttachmentResponse;
-import com.mftplus.correspondence.model.Attachment;
 
 import java.util.List;
 import java.util.Optional;
