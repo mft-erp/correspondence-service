@@ -2,8 +2,8 @@ package com.mftplus.correspondence.service;
 
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.Letter;
-
+import com.mftplus.correspondence.dto.request.LetterRequest;
+import com.mftplus.correspondence.dto.response.LetterResponse;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -12,19 +12,19 @@ public interface LetterService {
 
     //    POST
 
-    Letter create(Letter request);
+    LetterResponse create(LetterRequest request);
 
     //    POST ALL
 
-    List<Letter> createAll(List<Letter> requests);
+    List<LetterResponse> createAll(List<LetterRequest> requests);
 
     //    PUT
 
-    Optional<Letter> update(UUID id, Letter request);
+    Optional<LetterResponse> update(UUID id, LetterRequest request);
 
     //    PUT ALL
 
-    List<Letter> updateALL(List<UUID> ids, List<Letter> requests);
+    List<LetterResponse> updateALL(List<UUID> ids, List<LetterRequest> requests);
 
     //    DELETE
 
@@ -36,25 +36,25 @@ public interface LetterService {
 
     //    GET BY ID
 
-    Optional<Letter> findById(UUID id);
+    Optional<LetterResponse> findById(UUID id);
 
     //    GET ALL
 
-    List<Letter> findAll();
+    List<LetterResponse> findAll();
 
     //    GET ALL PAGE
 
-    PageResponse<Letter> findAll(int page, int size);
+    PageResponse<LetterResponse> findAll(int page, int size);
 
 ////    GET ALL PAGE
 //
-//    PageResponse<Letter> findAll(
+//    PageResponse<LetterResponse> findAll(
 //            int page,
 //            int size,
 //            Boolean active);
 //
 ////    PATCH
 //
-//    Letter patch(UUID id, Letter request);
+//    LetterResponse patch(UUID id, LetterRequest request);
 
 }
