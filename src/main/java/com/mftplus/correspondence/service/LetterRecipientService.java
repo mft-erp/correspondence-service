@@ -1,8 +1,8 @@
 package com.mftplus.correspondence.service;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.LetterRecipient;
-
+import com.mftplus.correspondence.dto.request.LetterRecipientRequest;
+import com.mftplus.correspondence.dto.response.LetterRecipientResponse;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -11,19 +11,19 @@ public interface LetterRecipientService {
 
     //    POST
 
-    LetterRecipient create(LetterRecipient request);
+    LetterRecipientResponse create(LetterRecipientRequest request);
 
     //    POST ALL
 
-    List<LetterRecipient> createAll(List<LetterRecipient> requests);
+    List<LetterRecipientResponse> createAll(List<LetterRecipientRequest> requests);
 
     //    PUT
 
-    Optional<LetterRecipient> update(UUID id, LetterRecipient request);
+    Optional<LetterRecipientResponse> update(UUID id, LetterRecipientRequest request);
 
     //    PUT ALL
 
-    List<LetterRecipient> updateALL(List<UUID> ids, List<LetterRecipient> requests);
+    List<LetterRecipientResponse> updateALL(List<UUID> ids, List<LetterRecipientRequest> requests);
 
     //    DELETE
 
@@ -35,25 +35,25 @@ public interface LetterRecipientService {
 
     //    GET BY ID
 
-    Optional<LetterRecipient> findById(UUID id);
+    Optional<LetterRecipientResponse> findById(UUID id);
 
     //    GET ALL
 
-    List<LetterRecipient> findAll();
+    List<LetterRecipientResponse> findAll();
 
     //    GET ALL PAGE
 
-    PageResponse<LetterRecipient> findAll(int page, int size);
+    PageResponse<LetterRecipientResponse> findAll(int page, int size);
 
 ////    GET ALL PAGE
 //
-//    PageResponse<LetterRecipient> findAll(
+//    PageResponse<LetterRecipientResponse> findAll(
 //            int page,
 //            int size,
 //            Boolean active);
 //
 ////    PATCH
 //
-//    LetterRecipient patch(UUID id, LetterRecipient request);
+//    LetterRecipient patch(UUID id, LetterRecipientRequest request);
 
 }

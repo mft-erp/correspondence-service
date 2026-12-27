@@ -1,8 +1,8 @@
 package com.mftplus.correspondence.service;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.Referral;
-
+import com.mftplus.correspondence.dto.request.ReferralRequest;
+import com.mftplus.correspondence.dto.response.ReferralResponse;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -11,19 +11,19 @@ public interface ReferralService {
 
     //    POST
 
-    Referral create(Referral request);
+    ReferralResponse create(ReferralRequest request);
 
     //    POST ALL
 
-    List<Referral> createAll(List<Referral> requests);
+    List<ReferralResponse> createAll(List<ReferralRequest> requests);
 
     //    PUT
 
-    Optional<Referral> update(UUID id, Referral request);
+    Optional<ReferralResponse> update(UUID id, ReferralRequest request);
 
     //    PUT ALL
 
-    List<Referral> updateALL(List<UUID> ids, List<Referral> requests);
+    List<ReferralResponse> updateALL(List<UUID> ids, List<ReferralRequest> requests);
 
     //    DELETE
 
@@ -35,25 +35,25 @@ public interface ReferralService {
 
     //    GET BY ID
 
-    Optional<Referral> findById(UUID id);
+    Optional<ReferralResponse> findById(UUID id);
 
     //    GET ALL
 
-    List<Referral> findAll();
+    List<ReferralResponse> findAll();
 
     //    GET ALL PAGE
 
-    PageResponse<Referral> findAll(int page, int size);
+    PageResponse<ReferralResponse> findAll(int page, int size);
 
 ////    GET ALL PAGE
 //
-//    PageResponse<Referral> findAll(
+//    PageResponse<ReferralResponse> findAll(
 //            int page,
 //            int size,
 //            Boolean active);
 //
 ////    PATCH
 //
-//    Referral patch(UUID id, Referral request);
+//    Referral patch(UUID id, ReferralRequest request);
 
 }
