@@ -4,7 +4,6 @@ import com.mftplus.correspondence.dto.request.LetterHistoryRequest;
 import com.mftplus.correspondence.dto.response.LetterHistoryResponse;
 import com.mftplus.correspondence.model.LetterHistory;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = "spring",
@@ -12,7 +11,7 @@ import org.mapstruct.ReportingPolicy;
         unmappedSourcePolicy = ReportingPolicy.ERROR)
 public interface LetterHistoryMapper extends BaseMapper<LetterHistory, LetterHistoryRequest, LetterHistoryResponse> {
     @Override
-    @Mapping(target = "letterId", source = "letter.id")
+//    @Mapping(target = "letter", source = "letterId")
     LetterHistory toEntity(LetterHistoryRequest request);
 
     @Override
