@@ -1,7 +1,8 @@
 package com.mftplus.correspondence.service;
 
 import com.mftplus.correspondence.dto.PageResponse;
-import com.mftplus.correspondence.model.Attachment;
+import com.mftplus.correspondence.dto.request.AttachmentRequest;
+import com.mftplus.correspondence.dto.response.AttachmentResponse;
 
 import java.util.List;
 import java.util.Optional;
@@ -11,19 +12,19 @@ public interface AttachmentService {
 
     //    POST
 
-    Attachment create(Attachment request);
+    AttachmentResponse create(AttachmentRequest request);
 
     //    POST ALL
 
-    List<Attachment> createAll(List<Attachment> requests);
+    List<AttachmentResponse> createAll(List<AttachmentRequest> requests);
 
     //    PUT
 
-    Optional<Attachment> update(UUID id, Attachment request);
+    Optional<AttachmentResponse> update(UUID id, AttachmentRequest request);
 
     //    PUT ALL
 
-    List<Attachment> updateALL(List<UUID> ids, List<Attachment> requests);
+    List<AttachmentResponse> updateALL(List<UUID> ids, List<AttachmentRequest> requests);
 
     //    DELETE
 
@@ -35,15 +36,15 @@ public interface AttachmentService {
 
     //    GET BY ID
 
-    Optional<Attachment> findById(UUID id);
+    Optional<AttachmentResponse> findById(UUID id);
 
     //    GET ALL
 
-    List<Attachment> findAll();
+    List<AttachmentResponse> findAll();
 
     //    GET ALL PAGE
 
-    PageResponse<Attachment> findAll(int page, int size);
+    PageResponse<AttachmentResponse> findAll(int page, int size);
 
 ////    GET ALL PAGE
 //
