@@ -1,4 +1,4 @@
-package com.mftplus.correspondence.dto;
+package com.mftplus.correspondence.dto.no_use;
 
 public record AttachmentDto(
         String fileName,

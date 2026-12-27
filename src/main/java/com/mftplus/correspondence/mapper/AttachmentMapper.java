@@ -1,4 +1,4 @@
 package com.mftplus.correspondence.mapper;
 
-public class AttachmentMapper {
+public interface AttachmentMapper {
 }
