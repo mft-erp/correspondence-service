@@ -1,5 +1,7 @@
 package com.mftplus.correspondence.mapper;
 
+import com.mftplus.correspondence.model.BaseEntity;
+
 import java.util.List;
 
 
