@@ -1,8 +1,7 @@
-package com.mftplus.correspondence.dto;
+package com.mftplus.correspondence.dto.no_use;
 
 import com.mftplus.correspondence.enums.RecipientType;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
 

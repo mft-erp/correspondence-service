@@ -1,4 +1,4 @@
-package com.mftplus.correspondence.dto;
+package com.mftplus.correspondence.dto.no_use;
 
 import com.mftplus.correspondence.enums.Confidentiality;
 import com.mftplus.correspondence.enums.LetterStatus;
