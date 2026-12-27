@@ -2,6 +2,9 @@ package com.mftplus.correspondence.service.impl;
 
 
 import com.mftplus.correspondence.dto.PageResponse;
+import com.mftplus.correspondence.dto.request.AttachmentRequest;
+import com.mftplus.correspondence.dto.response.AttachmentResponse;
+import com.mftplus.correspondence.mapper.AttachmentMapper;
 import com.mftplus.correspondence.model.Attachment;
 import com.mftplus.correspondence.repository.AttachmentRepository;
 import com.mftplus.correspondence.service.AttachmentService;
@@ -17,14 +20,28 @@ import java.util.UUID;
 
 @Service
 public class AttachmentServiceImpl implements AttachmentService {
-    @Override
-    public List<Attachment> createAll(List<Attachment> requests) {
-        return attachmentRepository.saveAll(requests);
+    private final AttachmentRepository attachmentRepository;
+    private final AttachmentMapper mapper;
+
+    public AttachmentServiceImpl(AttachmentRepository attachmentRepository, AttachmentMapper attachmentMapper) {
+        this.attachmentRepository = attachmentRepository;
+        this.mapper = attachmentMapper;
     }
 
     @Override
-    public List<Attachment> updateALL(List<UUID> ids, List<Attachment> requests) {
-        return attachmentRepository.saveAll(requests);
+    public List<AttachmentResponse> createAll(List<AttachmentRequest> requests) {
+        List<Attachment> attachments = attachmentRepository.saveAll(mapper.toEntityList(requests));
+        return mapper.toResponseList(attachments);
+    }
+
+    @Override
+    public List<AttachmentResponse> updateALL(List<UUID> ids, List<AttachmentRequest> requests) {
+        List<Attachment> attachmentRequests = mapper.toEntityList(requests);
+        int batchSize = requests.size();
+        for (int i = 0; i <= batchSize - 1; i++){
+            attachmentRequests.get(i).setId(ids.get(i));
+        }
+        return mapper.toResponseList(attachmentRepository.saveAll(attachmentRequests));
     }
 
     @Override
@@ -32,40 +49,38 @@ public class AttachmentServiceImpl implements AttachmentService {
         attachmentRepository.deleteAllById(ids);
     }
 
+    //TODO: ??
     @Override
-    public PageResponse<Attachment> findAll(int page, int size) {
+    public PageResponse<AttachmentResponse> findAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<Attachment> attachments = attachmentRepository.findAll(pageable);
+        Page<AttachmentResponse> attachments = null;// mapper.toResponseList(attachmentRepository.findAll(pageable));
         return PageResponse.from(attachments);
     }
 
-    private final AttachmentRepository attachmentRepository;
+    @Transactional
+    @Override
+    public AttachmentResponse create(AttachmentRequest request) {
+        Attachment attachment = attachmentRepository.save(mapper.toEntity(request));
+        return mapper.toResponse(attachment);
+    }
 
-    public AttachmentServiceImpl(AttachmentRepository attachmentRepository) {
-        this.attachmentRepository = attachmentRepository;
+    @Override
+    public Optional<AttachmentResponse> findById(UUID id) {
+        return Optional.of(mapper.toResponse(attachmentRepository.findById(id).get()));
+    }
+
+    @Override
+    public List<AttachmentResponse> findAll() {
+        return mapper.toResponseList(attachmentRepository.findAll());
     }
 
     @Transactional
     @Override
-    public Attachment create(Attachment request) {
-        return attachmentRepository.save(request);
-    }
-
-    @Override
-    public Optional<Attachment> findById(UUID id) {
-        return attachmentRepository.findById(id);
-    }
-
-    @Override
-    public List<Attachment> findAll() {
-        return attachmentRepository.findAll();
-    }
-
-    @Transactional
-    @Override
-    public Optional<Attachment> update(UUID id, Attachment request) {
-        attachmentRepository.save(request);
-        return attachmentRepository.findById(id);
+    public Optional<AttachmentResponse> update(UUID id, AttachmentRequest request) {
+        Attachment attachmentRequest = mapper.toEntity(request);
+        attachmentRequest.setId(id);
+        attachmentRepository.save(attachmentRequest);
+        return Optional.of(mapper.toResponse(attachmentRepository.findById(id).get()));
     }
 
     @Transactional
