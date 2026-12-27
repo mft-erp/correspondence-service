@@ -10,4 +10,9 @@ import org.mapstruct.ReportingPolicy;
         unmappedTargetPolicy = ReportingPolicy.ERROR,
         unmappedSourcePolicy = ReportingPolicy.ERROR)
 public interface LetterCategoryMapper extends BaseMapper<LetterCategory, LetterCategoryRequest, LetterCategoryResponse> {
+    @Override
+    LetterCategory toEntity(LetterCategoryRequest request);
+
+    @Override
+    LetterCategoryResponse toResponse(LetterCategory entity);
 }
