@@ -56,20 +56,23 @@ public class LetterServiceImpl implements LetterService {
     }
 
     @Override
+    public Optional<Letter> findById(UUID uuid) {
+        return letterRepository.findById(uuid);
+    }
+
+    @Override
     public List<Letter> findAll() {
         return letterRepository.findAll();
     }
 
-    @Override
-    public PageResponse<Letter> findAll(int page, int size) {
-        Pageable pageable = PageRequest.of(page, size);
-        Page<Letter> letters = letterRepository.findAll(pageable);
-        return PageResponse.from(letters);
-    }
+//    #TODO page
+//    @Override
+//    public PageResponse<Letter> findAll(int page, int size) {
+//        Pageable pageable = PageRequest.of(page, size);
+//        Page<Letter> letters = letterRepository.findAll(pageable);
+//        return PageResponse.from(letters);
+//    }
 
-    @Override
-    public Optional<Letter> findById(UUID uuid) {
-        return letterRepository.findById(uuid);
-    }
+
 
 }
