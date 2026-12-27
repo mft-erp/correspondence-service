@@ -5,7 +5,7 @@ import com.mftplus.correspondence.enums.RecipientType;
 import java.time.Instant;
 import java.util.UUID;
 
-public record LetterRecipientResponce(
+public record LetterRecipientResponse(
         UUID employeeId,
         UUID departmentId,
         String externalRecipient,

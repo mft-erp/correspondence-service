@@ -7,7 +7,7 @@ import com.mftplus.correspondence.enums.Priority;
 import java.time.Instant;
 import java.util.UUID;
 
-public record LetterResponce(
+public record LetterResponse(
         String registrationNumber,
         String subject,
         String content,

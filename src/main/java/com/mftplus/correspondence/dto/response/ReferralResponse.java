@@ -3,7 +3,7 @@ package com.mftplus.correspondence.dto.response;
 import java.time.Instant;
 import java.util.UUID;
 
-public record ReferralResponce(
+public record ReferralResponse(
         UUID fromEmployeeId,
         UUID toEmployeeId,
         UUID toDepartmentId,
