@@ -13,6 +13,7 @@ import org.mapstruct.ReportingPolicy;
         unmappedSourcePolicy = ReportingPolicy.ERROR)
 public interface LetterCategoryMapper extends BaseMapper<LetterCategory, LetterCategoryRequest, LetterCategoryResponse> {
     @Override
+    @Mapping(target = "letters", ignore = true)//TODO: ??
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
@@ -22,6 +23,7 @@ public interface LetterCategoryMapper extends BaseMapper<LetterCategory, LetterC
     LetterCategory toEntity(LetterCategoryRequest request);
 
     @Override
-    @BeanMapping(ignoreUnmappedSourceProperties = {"id", "createdAt", "updatedAt", "deletedAt", "deleted", "version"})
+    @BeanMapping(ignoreUnmappedSourceProperties = {"id", "createdAt", "updatedAt", "deletedAt", "deleted", "version"
+    , "letters"})//TODO: ??
     LetterCategoryResponse toResponse(LetterCategory entity);
 }

@@ -13,7 +13,8 @@ import org.mapstruct.ReportingPolicy;
         unmappedSourcePolicy = ReportingPolicy.ERROR)
 public interface LetterHistoryMapper extends BaseMapper<LetterHistory, LetterHistoryRequest, LetterHistoryResponse> {
     @Override
-//    @Mapping(target = "letter", source = "letterId")
+    @Mapping(target = "letter", ignore = true)//TODO: ??
+    @BeanMapping(ignoreUnmappedSourceProperties = "letterId")//TODO: ??
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "createdAt", ignore = true)
     @Mapping(target = "updatedAt", ignore = true)
@@ -23,6 +24,7 @@ public interface LetterHistoryMapper extends BaseMapper<LetterHistory, LetterHis
     LetterHistory toEntity(LetterHistoryRequest request);
 
     @Override
-    @BeanMapping(ignoreUnmappedSourceProperties = {"id", "createdAt", "updatedAt", "deletedAt", "deleted", "version"})
+    @BeanMapping(ignoreUnmappedSourceProperties = {"id", "createdAt", "updatedAt", "deletedAt", "deleted", "version"
+    , "letter"})//TODO: ??
     LetterHistoryResponse toResponse(LetterHistory entity);
 }
