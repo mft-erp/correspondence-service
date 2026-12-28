@@ -2,6 +2,9 @@ package com.mftplus.correspondence.service.impl;
 
 
 import com.mftplus.correspondence.dto.PageResponse;
+import com.mftplus.correspondence.dto.request.LetterRecipientRequest;
+import com.mftplus.correspondence.dto.response.LetterRecipientResponse;
+import com.mftplus.correspondence.mapper.LetterRecipientMapper;
 import com.mftplus.correspondence.model.LetterRecipient;
 import com.mftplus.correspondence.repository.LetterRecipientRepository;
 import com.mftplus.correspondence.service.LetterRecipientService;
@@ -10,7 +13,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -18,33 +20,43 @@ import java.util.UUID;
 @Service
 public class LetterRecipientServiceImpl implements LetterRecipientService {
     private final LetterRecipientRepository letterRecipientRepository;
+    private final LetterRecipientMapper mapper;
 
-    public LetterRecipientServiceImpl(LetterRecipientRepository letterRecipientRepository) {
+    public LetterRecipientServiceImpl(LetterRecipientRepository letterRecipientRepository, LetterRecipientMapper letterRecipientMapper) {
         this.letterRecipientRepository = letterRecipientRepository;
+        this.mapper = letterRecipientMapper;
     }
 
     @Transactional
     @Override
-    public LetterRecipient create(LetterRecipient request) {
-        return letterRecipientRepository.save(request);
+    public LetterRecipientResponse create(LetterRecipientRequest request) {
+        LetterRecipient letterRecipient = letterRecipientRepository.save(mapper.toEntity(request));
+        return mapper.toResponse(letterRecipient);
     }
 
+    @Transactional
     @Override
-    public List<LetterRecipient> createAll(List<LetterRecipient> requests) {
-        return letterRecipientRepository.saveAll(requests);
+    public List<LetterRecipientResponse> createAll(List<LetterRecipientRequest> requests) {
+        List<LetterRecipient> letterRecipients = letterRecipientRepository.saveAll(mapper.toEntityList(requests));
+        return mapper.toResponseList(letterRecipients);
     }
 
 
     @Transactional
     @Override
-    public Optional<LetterRecipient> update(UUID id, LetterRecipient request) {
-        letterRecipientRepository.save(request);
-        return letterRecipientRepository.findById(id);
+    public Optional<LetterRecipientResponse> update(UUID id, LetterRecipientRequest request) {
+        LetterRecipient letterRecipient = mapper.toEntity(request);
+        letterRecipient.setId(id);
+        letterRecipientRepository.save(letterRecipient);
+        return Optional.of(mapper.toResponse(letterRecipientRepository.findById(id).get()));
     }
 
+//    #TODO not done
+    @Transactional
     @Override
-    public List<LetterRecipient> updateALL(List<UUID> ids, List<LetterRecipient> requests) {
-        return letterRecipientRepository.saveAll(requests);
+    public List<LetterRecipientResponse> updateALL(List<UUID> ids, List<LetterRecipientRequest> requests) {
+        List<LetterRecipient> letterRecipients = mapper.toEntityList(requests);
+        return mapper.toResponseList(letterRecipientRepository.saveAll(letterRecipients));
     }
 
     @Transactional
@@ -59,21 +71,21 @@ public class LetterRecipientServiceImpl implements LetterRecipientService {
     }
 
     @Override
-    public Optional<LetterRecipient> findById(UUID id) {
-        return letterRecipientRepository.findById(id);
+    public Optional<LetterRecipientResponse> findById(UUID id) {
+        return Optional.of(mapper.toResponse(letterRecipientRepository.findById(id).get()));
     }
 
     @Override
-    public List<LetterRecipient> findAll() {
-        return letterRecipientRepository.findAll();
+    public List<LetterRecipientResponse> findAll() {
+        return mapper.toResponseList(letterRecipientRepository.findAll());
     }
 
-    //    #TODO page
-//    @Override
-//    public PageResponse<LetterRecipient> findAll(int page, int size) {
-//        Pageable pageable = PageRequest.of(page, size);
-//        Page<LetterRecipient> letterRecipients = letterRecipientRepository.findAll(pageable);
-//        return PageResponse.from(letterRecipients);
-//    }
+//       #TODO page not done
+    @Override
+    public PageResponse<LetterRecipientResponse> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<LetterRecipientResponse> letterRecipients = null;
+        return PageResponse.from(letterRecipients);
+    }
 
 }
