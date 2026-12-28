@@ -1,6 +1,9 @@
 package com.mftplus.correspondence.service.impl;
 
 import com.mftplus.correspondence.dto.PageResponse;
+import com.mftplus.correspondence.dto.request.LetterRequest;
+import com.mftplus.correspondence.dto.response.LetterResponse;
+import com.mftplus.correspondence.mapper.LetterMapper;
 import com.mftplus.correspondence.model.Letter;
 import com.mftplus.correspondence.repository.LetterRepository;
 import com.mftplus.correspondence.service.LetterService;
@@ -9,7 +12,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -17,32 +19,39 @@ import java.util.UUID;
 @Service
 public class LetterServiceImpl implements LetterService {
     private final LetterRepository letterRepository;
+    private final LetterMapper mapper;
 
-    public LetterServiceImpl(LetterRepository letterRepository) {
+    public LetterServiceImpl(LetterRepository letterRepository, LetterMapper letterMapper) {
         this.letterRepository = letterRepository;
+        this.mapper = letterMapper;
     }
 
     @Transactional
     @Override
-    public Letter create(Letter request) {
-        return letterRepository.save(request);
+    public LetterResponse create(LetterRequest request) {
+        Letter letter = letterRepository.save(mapper.toEntity(request));
+        return mapper.toResponse(letter);
     }
 
     @Override
-    public List<Letter> createAll(List<Letter> requests) {
-        return letterRepository.saveAll(requests);
+    public List<LetterResponse> createAll(List<LetterRequest> requests) {
+        List<Letter> letters = letterRepository.saveAll(mapper.toEntityList(requests));
+        return mapper.toResponseList(letters);
     }
 
     @Transactional
     @Override
-    public Optional<Letter> update(UUID uuid, Letter request) {
-        letterRepository.save(request);
-        return letterRepository.findById(uuid);
+    public Optional<LetterResponse> update(UUID id, LetterRequest request) {
+        Letter letterRequest = mapper.toEntity(request);
+        letterRequest.setId(id);
+        letterRepository.save(letterRequest);
+        return Optional.of(mapper.toResponse(letterRepository.findById(id).get()));
     }
 
     @Override
-    public List<Letter> updateALL(List<UUID> ids, List<Letter> requests) {
-        return letterRepository.saveAll(requests);
+    public List<LetterResponse> updateALL(List<UUID> ids, List<LetterRequest> requests) {
+        List<Letter> lettersRequests = mapper.toEntityList(requests);
+    return mapper.toResponseList(letterRepository.saveAll(lettersRequests));
     }
 
     @Override
@@ -56,23 +65,20 @@ public class LetterServiceImpl implements LetterService {
     }
 
     @Override
-    public Optional<Letter> findById(UUID uuid) {
-        return letterRepository.findById(uuid);
+    public Optional<LetterResponse> findById(UUID id) {
+        return Optional.of(mapper.toResponse(letterRepository.findById(id).get()));
     }
 
     @Override
-    public List<Letter> findAll() {
-        return letterRepository.findAll();
+    public List<LetterResponse> findAll() {
+        return mapper.toResponseList(letterRepository.findAll());
     }
 
-//    #TODO page
-//    @Override
-//    public PageResponse<Letter> findAll(int page, int size) {
-//        Pageable pageable = PageRequest.of(page, size);
-//        Page<Letter> letters = letterRepository.findAll(pageable);
-//        return PageResponse.from(letters);
-//    }
-
-
-
+//    #TODO page not done
+    @Override
+    public PageResponse<LetterResponse> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<LetterResponse> letters = null;
+        return PageResponse.from(letters);
+    }
 }

@@ -2,6 +2,9 @@ package com.mftplus.correspondence.service.impl;
 
 
 import com.mftplus.correspondence.dto.PageResponse;
+import com.mftplus.correspondence.dto.request.ReferralRequest;
+import com.mftplus.correspondence.dto.response.ReferralResponse;
+import com.mftplus.correspondence.mapper.ReferralMapper;
 import com.mftplus.correspondence.model.Referral;
 import com.mftplus.correspondence.repository.ReferralRepository;
 import com.mftplus.correspondence.service.ReferralService;
@@ -17,32 +20,40 @@ import java.util.UUID;
 @Service
 public class ReferralServiceImpl implements ReferralService {
     private final ReferralRepository referralRepository;
+    private final ReferralMapper mapper;
 
-    public ReferralServiceImpl(ReferralRepository referralRepository) {
+    public ReferralServiceImpl(ReferralRepository referralRepository, ReferralMapper referralMapper) {
         this.referralRepository = referralRepository;
+        this.mapper = referralMapper;
     }
 
     @Override
     @Transactional
-    public Referral create(Referral request) {
-        return referralRepository.save(request);
-    }
-
-    @Override
-    public List<Referral> createAll(List<Referral> requests) {
-        return referralRepository.saveAll(requests);
+    public ReferralResponse create(ReferralRequest request) {
+        Referral referral = referralRepository.save(mapper.toEntity(request));
+        return mapper.toResponse(referral);
     }
 
     @Transactional
     @Override
-    public Optional<Referral> update(UUID id, Referral request) {
-        referralRepository.save(request);
-        return referralRepository.findById(id);
+    public List<ReferralResponse> createAll(List<ReferralRequest> requests) {
+        List<Referral> referrals = referralRepository.saveAll(mapper.toEntityList(requests));
+        return mapper.toResponseList(referrals);
+    }
+
+    @Transactional
+    @Override
+    public Optional<ReferralResponse> update(UUID id, ReferralRequest request) {
+        Referral referralRequest = mapper.toEntity(request);
+        referralRequest.setId(id);
+        referralRepository.save(referralRequest);
+        return Optional.of(mapper.toResponse(referralRepository.findById(id).get()));
     }
 
     @Override
-    public List<Referral> updateALL(List<UUID> ids, List<Referral> requests) {
-        return referralRepository.saveAll(requests);
+    public List<ReferralResponse> updateALL(List<UUID> ids, List<ReferralRequest> requests) {
+        List<Referral> referralRequests = mapper.toEntityList(requests);
+        return mapper.toResponseList(referralRepository.saveAll(referralRequests));
     }
 
     @Transactional
@@ -51,29 +62,29 @@ public class ReferralServiceImpl implements ReferralService {
         referralRepository.deleteById(id);
     }
 
+    @Transactional
     @Override
     public void deleteAllById(List<UUID> ids) {
         referralRepository.deleteAllById(ids);
     }
 
     @Override
-    public Optional<Referral> findById(UUID id) {
-        return referralRepository.findById(id);
+    public Optional<ReferralResponse> findById(UUID id) {
+        return Optional.of(mapper.toResponse(referralRepository.findById(id).get()));
     }
 
     @Override
-    public List<Referral> findAll() {
-        return referralRepository.findAll();
+    public List<ReferralResponse> findAll() {
+        return mapper.toResponseList(referralRepository.findAll());
     }
 
-
 //    #TODO page
-//    @Override
-//    public PageResponse<Referral> findAll(int page, int size) {
-//        Pageable pageable = PageRequest.of(page, size);
-//        Page<Referral> referrals = referralRepository.findAll(pageable);
-//        return PageResponse.from(referrals);
-//    }
+    @Override
+    public PageResponse<ReferralResponse> findAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<ReferralResponse> referrals = null;
+        return PageResponse.from(referrals);
+    }
 
 
 }
